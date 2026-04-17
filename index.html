@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高醫師的肺功能小工具</title>
+    <!-- Google Fonts: Noto Sans TC for Traditional Chinese -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen flex flex-col relative text-gray-800 antialiased font-sans">
+    
+    <!-- Background Image -->
+    <div class="fixed inset-0 z-[-1] ghibli-bg"></div>
+
+    <!-- Main Container -->
+    <div class="flex-grow flex flex-col max-w-4xl mx-auto w-full p-4 md:p-8">
+        
+        <!-- Header -->
+        <header class="text-center mb-8 glass-panel p-6 rounded-2xl shadow-xl">
+            <h1 class="text-3xl md:text-5xl font-bold text-brand-700 tracking-wider mb-2">高醫師的肺功能小工具</h1>
+            <p class="text-brand-600/80 font-medium tracking-widest text-sm md:text-base">Asthma Control & Lung Function Assessment</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-8" id="nav-tabs">
+            <button class="tab-btn active" data-target="act-section">
+                <i class="fa-solid fa-clipboard-list mr-2"></i>ACT 測驗
+            </button>
+            <button class="tab-btn" data-target="pefr-section">
+                <i class="fa-solid fa-lungs mr-2"></i>PEFR 預測
+            </button>
+            <button class="tab-btn" data-target="var-section">
+                <i class="fa-solid fa-chart-line mr-2"></i>變異率
+            </button>
+            <button class="tab-btn" data-target="history-section">
+                <i class="fa-solid fa-clock-rotate-left mr-2"></i>歷史紀錄
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow">
+            <!-- ACT Section -->
+            <section id="act-section" class="tab-content active glass-panel p-6 rounded-2xl shadow-xl">
+                <h2 class="text-2xl font-bold text-brand-700 border-b-2 border-brand-100 pb-3 mb-6 flex items-center">
+                    <i class="fa-solid fa-clipboard-list mr-3 text-brand-500"></i>
+                    氣喘控制測試 (ACT)
+                </h2>
+                <div class="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6 rounded-r-lg">
+                    <p class="text-sm text-blue-700"><i class="fa-solid fa-circle-info mr-1"></i> 請根據過去 <strong>4週內</strong> 的狀況回答以下問題（適用於12歲以上）。</p>
+                </div>
+                <form id="act-form" class="space-y-8">
+                    <!-- Q1 -->
+                    <div class="question-block">
+                        <label class="block text-lg font-medium text-gray-800 mb-3">1. 在過去四週內，在工作、讀書或家中，有多少時候氣喘會影響您完成日常活動？</label>
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                            <label class="radio-label"><input type="radio" name="act1" value="1" required> 所有時候</label>
+                            <label class="radio-label"><input type="radio" name="act1" value="2"> 大部分時候</label>
+                            <label class="radio-label"><input type="radio" name="act1" value="3"> 有些時候</label>
+                            <label class="radio-label"><input type="radio" name="act1" value="4"> 很少時候</label>
+                            <label class="radio-label"><input type="radio" name="act1" value="5"> 完全沒有</label>
+                        </div>
+                    </div>
+                    <!-- Q2 -->
+                    <div class="question-block">
+                        <label class="block text-lg font-medium text-gray-800 mb-3">2. 在過去四週內，您有多少次呼吸困難？</label>
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                            <label class="radio-label"><input type="radio" name="act2" value="1" required> 每天超過一次</label>
+                            <label class="radio-label"><input type="radio" name="act2" value="2"> 每天一次</label>
+                            <label class="radio-label"><input type="radio" name="act2" value="3"> 每週3-6次</label>
+                            <label class="radio-label"><input type="radio" name="act2" value="4"> 每週1-2次</label>
+                            <label class="radio-label"><input type="radio" name="act2" value="5"> 完全沒有</label>
+                        </div>
+                    </div>
+                    <!-- Q3 -->
+                    <div class="question-block">
+                        <label class="block text-lg font-medium text-gray-800 mb-3">3. 在過去四週內，因為氣喘症狀（喘鳴、咳嗽、呼吸困難、胸悶或疼痛），有多少次在夜間醒來或比平時早醒？</label>
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                            <label class="radio-label"><input type="radio" name="act3" value="1" required> 每週4次或更多</label>
+                            <label class="radio-label"><input type="radio" name="act3" value="2"> 每週2-3次</label>
+                            <label class="radio-label"><input type="radio" name="act3" value="3"> 每週一次</label>
+                            <label class="radio-label"><input type="radio" name="act3" value="4"> 每月1-2次</label>
+                            <label class="radio-label"><input type="radio" name="act3" value="5"> 完全沒有</label>
+                        </div>
+                    </div>
+                    <!-- Q4 -->
+                    <div class="question-block">
+                        <label class="block text-lg font-medium text-gray-800 mb-3">4. 在過去四週內，您有多少次使用急救用吸入劑（或霧化治療）？</label>
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                            <label class="radio-label"><input type="radio" name="act4" value="1" required> 每天3次或更多</label>
+                            <label class="radio-label"><input type="radio" name="act4" value="2"> 每天1-2次</label>
+                            <label class="radio-label"><input type="radio" name="act4" value="3"> 每週2-3次</label>
+                            <label class="radio-label"><input type="radio" name="act4" value="4"> 每週一次或更少</label>
+                            <label class="radio-label"><input type="radio" name="act4" value="5"> 完全沒有</label>
+                        </div>
+                    </div>
+                    <!-- Q5 -->
+                    <div class="question-block">
+                        <label class="block text-lg font-medium text-gray-800 mb-3">5. 您如何評估過去四週內您的氣喘控制情況？</label>
+                        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+                            <label class="radio-label"><input type="radio" name="act5" value="1" required> 完全沒有控制</label>
+                            <label class="radio-label"><input type="radio" name="act5" value="2"> 控制很差</label>
+                            <label class="radio-label"><input type="radio" name="act5" value="3"> 有點控制</label>
+                            <label class="radio-label"><input type="radio" name="act5" value="4"> 控制良好</label>
+                            <label class="radio-label"><input type="radio" name="act5" value="5"> 完全控制</label>
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <button type="submit" class="primary-btn w-full md:w-auto">計算 ACT 分數並儲存</button>
+                    </div>
+                </form>
+                
+                <div id="act-result" class="mt-8 hidden result-box p-6 rounded-xl text-center">
+                    <h3 class="text-xl font-bold mb-2">總分：<span id="act-score" class="text-4xl text-brand-600"></span> 分</h3>
+                    <p id="act-advice" class="text-lg font-medium mt-2"></p>
+                </div>
+            </section>
+
+            <!-- PEFR Section -->
+            <section id="pefr-section" class="tab-content hidden glass-panel p-6 rounded-2xl shadow-xl">
+                <h2 class="text-2xl font-bold text-brand-700 border-b-2 border-brand-100 pb-3 mb-6 flex items-center">
+                    <i class="fa-solid fa-lungs mr-3 text-brand-500"></i>
+                    尖峰呼氣流速 (PEFR)
+                </h2>
+                <form id="pefr-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2">性別</label>
+                            <div class="flex gap-4">
+                                <label class="radio-label flex-1 text-center"><input type="radio" name="gender" value="male" required> 男</label>
+                                <label class="radio-label flex-1 text-center"><input type="radio" name="gender" value="female"> 女</label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="age">年齡 (歲)</label>
+                            <input type="number" id="age" name="age" min="1" max="120" required class="form-input" placeholder="例如: 35">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="height">身高 (公分)</label>
+                            <input type="number" id="height" name="height" step="0.1" min="50" max="250" required class="form-input" placeholder="例如: 170">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="actual-pefr">實際吹出值 (L/min)</label>
+                            <input type="number" id="actual-pefr" name="actual-pefr" min="0" required class="form-input" placeholder="例如: 450">
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <button type="submit" class="primary-btn w-full md:w-auto">計算 PEFR 並儲存</button>
+                    </div>
+                </form>
+
+                <div id="pefr-result" class="mt-8 hidden result-box p-6 rounded-xl">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
+                        <div class="p-4 bg-white/50 rounded-lg shadow-sm">
+                            <p class="text-sm text-gray-500 font-bold uppercase tracking-wider mb-1">預測值</p>
+                            <p class="text-3xl font-bold text-brand-700"><span id="pefr-predicted"></span> <span class="text-base text-gray-600 font-normal">L/min</span></p>
+                        </div>
+                        <div class="p-4 bg-white/50 rounded-lg shadow-sm">
+                            <p class="text-sm text-gray-500 font-bold uppercase tracking-wider mb-1">達成率 (% predicted)</p>
+                            <p class="text-3xl font-bold" id="pefr-percent-container"><span id="pefr-percent"></span><span class="text-base font-normal">%</span></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Variability Section -->
+            <section id="var-section" class="tab-content hidden glass-panel p-6 rounded-2xl shadow-xl">
+                <h2 class="text-2xl font-bold text-brand-700 border-b-2 border-brand-100 pb-3 mb-6 flex items-center">
+                    <i class="fa-solid fa-chart-line mr-3 text-brand-500"></i>
+                    PEF 變異率 (Variability)
+                </h2>
+                <div class="bg-orange-50 border-l-4 border-orange-400 p-4 mb-6 rounded-r-lg">
+                    <p class="text-sm text-orange-800"><i class="fa-solid fa-circle-info mr-1"></i> 請輸入當日早晚測得的最高與最低尖峰呼氣流速。</p>
+                </div>
+                <form id="var-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="pef-max">每日最高 PEF (L/min)</label>
+                            <input type="number" id="pef-max" name="pef-max" min="0" required class="form-input" placeholder="例如: 500">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-bold mb-2" for="pef-min">每日最低 PEF (L/min)</label>
+                            <input type="number" id="pef-min" name="pef-min" min="0" required class="form-input" placeholder="例如: 400">
+                        </div>
+                    </div>
+                    <div class="text-center mt-8">
+                        <button type="submit" class="primary-btn w-full md:w-auto">計算變異率並儲存</button>
+                    </div>
+                </form>
+
+                <div id="var-result" class="mt-8 hidden result-box p-6 rounded-xl text-center">
+                    <h3 class="text-xl font-bold mb-2">變異率：<span id="var-percent" class="text-4xl text-orange-500"></span> %</h3>
+                    <p id="var-advice" class="text-md mt-2 text-gray-700"></p>
+                </div>
+            </section>
+
+            <!-- History Section -->
+            <section id="history-section" class="tab-content hidden glass-panel p-6 rounded-2xl shadow-xl">
+                <h2 class="text-2xl font-bold text-brand-700 border-b-2 border-brand-100 pb-3 mb-6 flex items-center justify-between">
+                    <span><i class="fa-solid fa-clock-rotate-left mr-3 text-brand-500"></i>歷史紀錄</span>
+                    <button id="clear-history-btn" class="text-sm bg-red-100 hover:bg-red-200 text-red-600 py-1 px-3 rounded-full transition-colors font-normal">
+                        <i class="fa-solid fa-trash-can mr-1"></i>清除紀錄
+                    </button>
+                </h2>
+                
+                <div class="overflow-x-auto rounded-lg shadow-sm border border-brand-100/50 bg-white/40">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-brand-50/80 text-brand-800 border-b border-brand-100">
+                                <th class="p-3 font-bold">日期</th>
+                                <th class="p-3 font-bold">ACT 分數</th>
+                                <th class="p-3 font-bold">PEFR 達成率</th>
+                                <th class="p-3 font-bold">PEF 變異率</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body" class="divide-y divide-brand-100/50">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-history-msg" class="text-center p-8 text-gray-500 italic hidden">
+                    目前還沒有任何紀錄喔！
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 mb-6 text-center">
+            <div class="inline-block glass-panel px-6 py-3 rounded-full shadow-md">
+                <p class="text-brand-800 font-bold tracking-widest flex items-center justify-center">
+                    <i class="fa-solid fa-leaf text-brand-500 mr-2"></i>
+                    成美診所 <span class="mx-2 font-normal text-brand-500/50">|</span> 成就您的健康與美好
+                    <i class="fa-solid fa-leaf text-brand-500 ml-2"></i>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* Custom Styles for 高醫師的肺功能小工具 */
+
+/* Glassmorphism utility */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(34, 197, 94, 0.1);
+}
+
+/* Background Setup */
+.ghibli-bg {
+    background-image: url('assets/bg-ghibli.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.6; /* Low opacity so text is readable */
+}
+
+/* Tab Navigation Styles */
+.tab-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    color: #4b5563; /* gray-600 */
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tab-btn.active {
+    background: #22c55e; /* brand-500 */
+    color: white;
+    border-color: #16a34a;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+}
+
+/* Form Elements */
+.question-block {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(220, 252, 231, 0.8);
+    transition: background 0.3s ease;
+}
+.question-block:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem;
+    background: white;
+    border: 2px solid #e5e7eb; /* gray-200 */
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+    color: #374151; /* gray-700 */
+    text-align: center;
+}
+
+.radio-label:has(input:checked) {
+    border-color: #22c55e;
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.radio-label input[type="radio"] {
+    accent-color: #22c55e;
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 2px solid #e5e7eb;
+    background: white;
+    transition: all 0.2s;
+    font-size: 1rem;
+    color: #1f2937;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+}
+
+/* Buttons */
+.primary-btn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    font-weight: 700;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+    background: linear-gradient(135deg, #16a34a, #15803d);
+}
+
+.primary-btn:active {
+    transform: translateY(0);
+}
+
+/* Result Boxes */
+.result-box {
+    background: rgba(240, 253, 244, 0.8); /* brand-50 */
+    border: 2px dashed #bbf7d0; /* brand-200 */
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hide content sections */
+.tab-content.hidden {
+    display: none;
+}
